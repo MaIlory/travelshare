@@ -1,0 +1,237 @@
+<resources>
+    <string name="app_name">TravelShare</string>
+    
+    <!-- Authentication -->
+    <string name="welcome_back">Welcome Back</string>
+    <string name="continue_your_editorial_journey_through_the_world">Continue your editorial journey through the world</string>
+    <string name="email_address">Email address</string>
+    <string name="mail_example">hello@travelshare.com</string>
+    <string name="password">Password</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="forgot_password_dialog_message">Enter your email to receive a password reset link.</string>
+    <string name="send_reset_link">Send reset link</string>
+    <string name="sign_in">Sign In</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="or_continue_with">Or Continue With</string>
+    <string name="continue_as_guest">Continue as Guest</string>
+    <string name="dont_have_account">Don\'t have an account?</string>
+    <string name="already_have_account">Already have an account?</string>
+    
+    <!-- Registration -->
+    <string name="create_account">Create Account</string>
+    <string name="join_travel_community">Join our travel community</string>
+    <string name="display_name">Display Name</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="password_requirements">At least 6 characters</string>
+    
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="google">Google</string>
+    <string name="apple">Apple</string>
+    
+    <!-- Error Messages -->
+    <string name="error_email_required">Email is required</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_display_name_required">Display name is required</string>
+    <string name="error_passwords_dont_match">Passwords don\'t match</string>
+    <string name="error_invalid_email">Invalid email format</string>
+    <string name="error_password_too_short">Password must be at least 6 characters</string>
+    <string name="error_network">Network error. Please check your connection</string>
+    <string name="error_generic">An error occurred. Please try again</string>
+    <string name="logged_out">Logged out</string>
+    
+    <!-- Photo Posting -->
+    <string name="post_photo">Post Photo</string>
+    <string name="choose_photo">Choose Photo</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="from_gallery">From Gallery</string>
+    <string name="cancel">Cancel</string>
+    <string name="description_hint">Write a caption for your photo…</string>
+    <string name="add_location">Add Location</string>
+    <string name="edit_location">Edit Location</string>
+    <string name="location_type">Location Type</string>
+    <string name="add_tags">Add Tags</string>
+    <string name="tag_hint">Enter tag</string>
+    <string name="public_photo">Public</string>
+    <string name="private_photo">Private</string>
+    <string name="select_groups">Select Groups</string>
+    <string name="no_groups">No groups available</string>
+    <string name="error_load_groups">Failed to load groups</string>
+    <string name="post_button">Post</string>
+    <string name="uploading">Uploading…</string>
+    <string name="upload_progress">Uploading %1$d%%</string>
+    <string name="upload_success">Photo posted successfully!</string>
+    <string name="upload_failed">Upload failed. Please try again</string>
+    <string name="processing_image">Processing image…</string>
+    
+    <!-- Location Types -->
+    <string name="location_type_nature">Nature</string>
+    <string name="location_type_museum">Museum</string>
+    <string name="location_type_street">Street</string>
+    <string name="location_type_shop">Shop</string>
+    <string name="location_type_restaurant">Restaurant</string>
+    <string name="location_type_monument">Monument</string>
+    <string name="location_type_other">Other</string>
+    
+    <!-- Location Dialog -->
+    <string name="location_picker_title">Add Location</string>
+    <string name="location_name_hint">Location name (e.g., Eiffel Tower)</string>
+    <string name="location_address_hint">Address (optional)</string>
+    <string name="use_gps_location">Use Current Location</string>
+    <string name="confirm">Confirm</string>
+    <string name="getting_location">Getting location…</string>
+    <string name="location_not_available">Location not available</string>
+    
+    <!-- Permissions -->
+    <string name="permission_camera_title">Camera Permission</string>
+    <string name="permission_camera_rationale">Camera permission is required to take photos</string>
+    <string name="permission_storage_title">Storage Permission</string>
+    <string name="permission_storage_rationale">Storage permission is required to select photos from gallery</string>
+    <string name="permission_location_title">Location Permission</string>
+    <string name="permission_location_rationale">Location permission is required to tag photos with your location</string>
+    <string name="permission_denied">Permission denied</string>
+    <string name="permission_settings">Open Settings</string>
+    
+    <!-- Validation Errors -->
+    <string name="error_description_required">Please add a description</string>
+    <string name="error_description_too_long">Description is too long (max 500 characters)</string>
+    <string name="error_image_required">Please select an image</string>
+    <string name="error_image_too_large">Image is too large (max 10MB)</string>
+    <string name="error_image_invalid">Could not load image. Please try another</string>
+    <string name="error_tag_too_long">Tag is too long (max 30 characters)</string>
+    <string name="error_too_many_tags">Maximum 10 tags allowed</string>
+    <string name="error_location_name_required">Please enter a location name</string>
+    
+    <!-- Content Descriptions -->
+    <string name="cd_photo_preview">Photo preview</string>
+    <string name="cd_choose_photo">Choose photo</string>
+    <string name="cd_location_icon">Location</string>
+    <string name="cd_add_tag">Add tag</string>
+    <string name="cd_remove_tag">Remove tag</string>
+    <string name="cd_post_photo_fab">Post photo</string>
+    
+    <!-- Feeds -->
+    <string name="discovery_feed">Discovery</string>
+    <string name="following_feed">Following</string>
+    <string name="feed_tab_discovery">Discovery</string>
+    <string name="feed_tab_following">Following</string>
+    <string name="pull_to_refresh">Pull to refresh</string>
+    <string name="loading">Loading…</string>
+    <string name="load_more">Load more</string>
+    <string name="no_more_photos">No more photos</string>
+    <string name="retry">Retry</string>
+    <string name="apply">Apply</string>
+    
+    <!-- Empty States -->
+    <string name="empty_discovery_title">No Photos Yet</string>
+    <string name="empty_discovery_message">Be the first to share your travel moments!</string>
+    <string name="empty_following_title">Not Following Anyone</string>
+    <string name="empty_following_message">Explore photos and follow users to see their posts here</string>
+    <string name="empty_error_title">Couldn\'t Load Photos</string>
+    <string name="empty_error_message">Pull down to refresh or check your connection</string>
+    <string name="search_photos_hint">Search photos</string>
+    <string name="search_page_title">Search</string>
+    <string name="filter_all_types">All types</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="empty_search_title">No matching photos</string>
+    <string name="empty_search_message">Try another keyword or location type</string>
+    
+    <!-- Photo Detail -->
+    <string name="photo_detail">Photo Detail</string>
+    <string name="posted_by">Posted by %1$s</string>
+    <string name="view_profile">View Profile</string>
+    <string name="view_on_map">View on Map</string>
+    <string name="share_photo">Share</string>
+    <string name="delete_photo">Delete Photo</string>
+    <string name="report_photo">Report Photo</string>
+    <string name="confirm_delete_title">Delete Photo?</string>
+    <string name="confirm_delete_message">This photo will be permanently deleted. This action cannot be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="photo_deleted">Photo deleted successfully</string>
+    <string name="photo_delete_failed">Failed to delete photo</string>
+    <string name="photo_not_found">Photo not found</string>
+    <string name="user_profile">User Profile</string>
+    <string name="notifications">Notifications</string>
+    <string name="photos_count">%1$d photos</string>
+    <string name="no_photos_yet">No photos yet</string>
+    <string name="no_bio_yet">No bio yet</string>
+    
+    <!-- Interactions -->
+    <string name="like">Like</string>
+    <string name="follow">Follow</string>
+    <string name="unfollow">Unfollow</string>
+    <string name="unlike">Unlike</string>
+    <string name="likes">Likes</string>
+    <string name="likes_count">%1$d likes</string>
+    <string name="like_count_single">1 like</string>
+    <string name="comments">Comments</string>
+    <string name="comments_count">%1$d comments</string>
+    <string name="comment_count_single">1 comment</string>
+    <string name="no_comments">No comments yet</string>
+    <string name="add_comment">Add a comment</string>
+    <string name="send_comment">Send comment</string>
+    <string name="sign_in_to_like">Sign in to like photos</string>
+    <string name="sign_in_to_post_photos">Please sign in to post photos</string>
+    <string name="sign_in_to_comment">Sign in to comment</string>
+    <string name="sign_in_to_follow_action">Sign in to follow users</string>
+    <string name="error_comment_empty">Comment cannot be empty</string>
+    <string name="profile_coming_soon">Profile view coming soon</string>
+    <string name="error_invalid_photo_id">Invalid photo ID</string>
+    <string name="error_invalid_user_id">Invalid user ID</string>
+    <string name="error_share_unavailable">This photo cannot be shared yet</string>
+    <string name="error_location_unavailable">Location is not available</string>
+    <string name="user_not_available">User not available</string>
+    <string name="like_from_feed_hint">Use Discovery/Following feed to like photos</string>
+    <string name="error_load_notifications">Failed to load notifications</string>
+    <string name="error_load_following">Failed to load following list</string>
+    <string name="no_notifications_yet">No notifications yet</string>
+    <string name="sign_in_to_view_notifications">Sign in to view your notifications</string>
+    <string name="sign_in_to_view_profile">Sign in to view your profile</string>
+    
+    <!-- Time Formats -->
+    <string name="just_now">just now</string>
+    <string name="minutes_ago">%1$d minutes ago</string>
+    <string name="minute_ago">1 minute ago</string>
+    <string name="hours_ago">%1$d hours ago</string>
+    <string name="hour_ago">1 hour ago</string>
+    <string name="days_ago">%1$d days ago</string>
+    <string name="day_ago">1 day ago</string>
+    <string name="weeks_ago">%1$d weeks ago</string>
+    <string name="week_ago">1 week ago</string>
+    
+    <!-- Menu -->
+    <string name="menu_settings">Settings</string>
+    <string name="menu_logout">Logout</string>
+    <string name="menu_profile">My Profile</string>
+    <string name="menu_map">Map Explore</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_language">Language</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="language_system_default">System default</string>
+    <string name="language_english">English</string>
+    <string name="language_french">French</string>
+    <string name="save_settings">Save settings</string>
+    <string name="settings_saved">Settings updated</string>
+    <string name="map_explore">Map Explore</string>
+    <string name="error_map_unavailable">Map is not available</string>
+    <string name="error_load_map_photos">Failed to load map photos</string>
+    <string name="no_map_photos">No geolocated photos yet</string>
+    <string name="untitled_location">Photo location</string>
+    
+    <!-- Content Descriptions for Feeds -->
+    <string name="cd_photo_thumbnail">Photo thumbnail</string>
+    <string name="cd_user_avatar">User avatar</string>
+    <string name="cd_like_button">Like button</string>
+    <string name="cd_comment_button">Comment button</string>
+    <string name="cd_full_photo">Full photo</string>
+    
+    <!-- Tab strings -->
+    <string name="tab_discovery">Discovery</string>
+    <string name="tab_following">Following</string>
+    
+    <!-- Auth required messages -->
+    <string name="sign_in_required">Sign In Required</string>
+    <string name="sign_in_to_follow">Sign in to see posts from people you follow</string>
+</resources>

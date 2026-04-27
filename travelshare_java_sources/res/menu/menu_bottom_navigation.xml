@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_following"
+        android:icon="@drawable/ic_people"
+        android:title="@string/tab_following" />
+
+    <item
+        android:id="@+id/nav_discovery"
+        android:icon="@drawable/ic_explore"
+        android:title="@string/tab_discovery" />
+
+    <item
+        android:id="@+id/nav_add"
+        android:icon="@android:drawable/ic_input_add"
+        android:title="@string/post_photo" />
+
+    <item
+        android:id="@+id/nav_search"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="@string/search_page_title" />
+
+    <item
+        android:id="@+id/nav_profile"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="@string/menu_profile" />
+
+</menu>
