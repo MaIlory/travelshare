@@ -1,0 +1,24 @@
+{
+  "name": "travelshare",
+  "version": "1.0.0",
+  "description": "TravelShare est une application Android permettant de découvrir et partager des photos de voyages. L'application propose deux modes d'utilisation : anonyme et connecté.",
+  "main": "migrate_messages_add_participantIds.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MaIlory/travelshare.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MaIlory/travelshare/issues"
+  },
+  "homepage": "https://github.com/MaIlory/travelshare#readme",
+  "dependencies": {
+    "firebase-admin": "^13.10.0"
+  }
+}
