@@ -6,9 +6,10 @@ import com.example.travelshare.utils.FirebaseUtil;
 import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.Query;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -69,7 +70,6 @@ public class NotificationRepository {
 
         firestore.collection(Constants.COLLECTION_NOTIFICATIONS)
                 .whereEqualTo("userId", userId)
-                .orderBy("createdAt", Query.Direction.DESCENDING)
                 .limit(100)
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
@@ -80,6 +80,23 @@ public class NotificationRepository {
                             notifications.add(notification);
                         }
                     }
+                    Collections.sort(notifications, new Comparator<AppNotification>() {
+                        @Override
+                        public int compare(AppNotification first, AppNotification second) {
+                            Timestamp firstTimestamp = first.getCreatedAt();
+                            Timestamp secondTimestamp = second.getCreatedAt();
+                            if (firstTimestamp == null && secondTimestamp == null) {
+                                return 0;
+                            }
+                            if (firstTimestamp == null) {
+                                return 1;
+                            }
+                            if (secondTimestamp == null) {
+                                return -1;
+                            }
+                            return secondTimestamp.compareTo(firstTimestamp);
+                        }
+                    });
                     callback.onSuccess(notifications);
                 })
                 .addOnFailureListener(callback::onError);

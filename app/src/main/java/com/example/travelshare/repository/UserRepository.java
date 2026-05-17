@@ -11,8 +11,11 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class UserRepository {
@@ -175,6 +178,27 @@ public class UserRepository {
                 .addOnFailureListener(callback::onError);
     }
 
+    public void getAllUsers(int limit, UserListCallback callback) {
+        int safeLimit = limit <= 0 ? 100 : Math.min(limit, 300);
+
+        Query orderedQuery = firestore.collection(Constants.COLLECTION_USERS)
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .limit(safeLimit);
+
+        Query fallbackQuery = firestore.collection(Constants.COLLECTION_USERS)
+                .limit(safeLimit);
+
+        orderedQuery.get()
+                .addOnSuccessListener(queryDocumentSnapshots ->
+                        callback.onSuccess(parseUsers(queryDocumentSnapshots.getDocuments()))
+                )
+                .addOnFailureListener(e -> fallbackQuery.get()
+                        .addOnSuccessListener(queryDocumentSnapshots ->
+                                callback.onSuccess(parseUsers(queryDocumentSnapshots.getDocuments()))
+                        )
+                        .addOnFailureListener(callback::onError));
+    }
+
     public void updateUser(User user, UpdateCallback callback) {
         firestore.collection(Constants.COLLECTION_USERS)
                 .document(user.getUserId())
@@ -305,8 +329,28 @@ public class UserRepository {
         void onError(Exception e);
     }
 
+    public interface UserListCallback {
+        void onSuccess(List<User> users);
+        void onError(Exception e);
+    }
+
     public interface UpdateCallback {
         void onSuccess();
         void onError(Exception e);
+    }
+
+    private List<User> parseUsers(List<DocumentSnapshot> documents) {
+        List<User> users = new ArrayList<>();
+        for (DocumentSnapshot snapshot : documents) {
+            User user = snapshot.toObject(User.class);
+            if (user == null) {
+                continue;
+            }
+            if (user.getUserId() == null || user.getUserId().trim().isEmpty()) {
+                user.setUserId(snapshot.getId());
+            }
+            users.add(user);
+        }
+        return users;
     }
 }

@@ -13,7 +13,6 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
-import com.google.firebase.firestore.WriteBatch;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -167,6 +166,7 @@ public class PhotoRepository {
                 .addOnSuccessListener(aVoid -> {
                     Log.d(TAG, "Photo metadata saved successfully: " + photo.getPhotoId());
                     callback.onSuccess(photo.getPhotoId());
+                    createNewPhotoNotificationsBestEffort(photo);
                 })
                 .addOnFailureListener(e -> {
                     Log.e(TAG, "Error saving photo metadata", e);
@@ -778,6 +778,13 @@ public class PhotoRepository {
                 .addOnFailureListener(e -> Log.w(TAG, "Unable to read likesCount for decrement", e));
     }
 
+    private void incrementCommentCountBestEffort(String photoId) {
+        db.collection(Constants.COLLECTION_PHOTOS)
+                .document(photoId)
+                .update("commentsCount", FieldValue.increment(1))
+                .addOnFailureListener(e -> Log.w(TAG, "Unable to increment commentsCount", e));
+    }
+
     private void createLikeNotificationBestEffort(String photoId, String userId) {
         db.collection(Constants.COLLECTION_PHOTOS)
                 .document(photoId)
@@ -813,6 +820,65 @@ public class PhotoRepository {
                     );
                 })
                 .addOnFailureListener(e -> Log.w(TAG, "Unable to read photo for like notification", e));
+    }
+
+    private void createNewPhotoNotificationsBestEffort(Photo photo) {
+        if (photo == null || !photo.isPublic()) {
+            return;
+        }
+
+        String authorId = photo.getAuthorId();
+        if (authorId == null || authorId.trim().isEmpty()) {
+            return;
+        }
+
+        String fromUserName = photo.getAuthorName();
+        if (fromUserName == null || fromUserName.trim().isEmpty()) {
+            if (FirebaseUtil.getCurrentUser() != null) {
+                if (FirebaseUtil.getCurrentUser().getDisplayName() != null
+                        && !FirebaseUtil.getCurrentUser().getDisplayName().trim().isEmpty()) {
+                    fromUserName = FirebaseUtil.getCurrentUser().getDisplayName();
+                } else {
+                    fromUserName = FirebaseUtil.getCurrentUser().getEmail();
+                }
+            }
+        }
+        if (fromUserName == null || fromUserName.trim().isEmpty()) {
+            fromUserName = "Someone";
+        }
+
+        final String senderName = fromUserName;
+        final String message = senderName + " posted a new photo";
+        db.collection(Constants.COLLECTION_FOLLOWS)
+                .whereEqualTo("followingId", authorId)
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    for (DocumentSnapshot followDoc : queryDocumentSnapshots.getDocuments()) {
+                        String followerId = followDoc.getString("followerId");
+                        if (followerId == null || followerId.trim().isEmpty() || followerId.equals(authorId)) {
+                            continue;
+                        }
+                        notificationRepository.createNotification(
+                                followerId,
+                                Constants.NOTIFICATION_TYPE_NEW_PHOTO,
+                                authorId,
+                                senderName,
+                                photo.getPhotoId(),
+                                message,
+                                new NotificationRepository.ActionCallback() {
+                                    @Override
+                                    public void onSuccess() {
+                                    }
+
+                                    @Override
+                                    public void onError(Exception e) {
+                                        Log.w(TAG, "Unable to create new photo notification", e);
+                                    }
+                                }
+                        );
+                    }
+                })
+                .addOnFailureListener(e -> Log.w(TAG, "Unable to read followers for post notification", e));
     }
     
     public void getLikeStatus(String photoId, String userId, LikeCallback callback) {
@@ -909,6 +975,7 @@ public class PhotoRepository {
     }
 
     public void addComment(String photoId, String userId, String userName, String userPhotoUrl, String text,
+                           String targetUserId,
                            CommentCallback callback) {
         if (photoId == null || photoId.trim().isEmpty()) {
             callback.onError(new IllegalArgumentException("Photo ID cannot be null"));
@@ -943,40 +1010,34 @@ public class PhotoRepository {
         commentData.put("createdAt", comment.getCreatedAt());
 
         DocumentReference commentRef = db.collection(Constants.COLLECTION_COMMENTS).document(commentId);
-        DocumentReference photoRef = db.collection(Constants.COLLECTION_PHOTOS).document(photoId);
-        WriteBatch batch = db.batch();
-        batch.set(commentRef, commentData);
-        batch.update(photoRef, "commentsCount", FieldValue.increment(1));
-        batch.commit()
-                .addOnSuccessListener(unused -> photoRef.get()
-                        .addOnSuccessListener(photoSnapshot -> {
-                            String targetUserId = photoSnapshot.getString("authorId");
-                            if (targetUserId != null && !targetUserId.equals(userId)) {
-                                String message = userName + " commented on your photo";
-                                notificationRepository.createNotification(
-                                        targetUserId,
-                                        Constants.NOTIFICATION_TYPE_NEW_COMMENT,
-                                        userId,
-                                        userName,
-                                        photoId,
-                                        message,
-                                        new NotificationRepository.ActionCallback() {
-                                            @Override
-                                            public void onSuccess() {
-                                                callback.onSuccess(comment);
-                                            }
+        commentRef.set(commentData)
+                .addOnSuccessListener(unused -> {
+                    incrementCommentCountBestEffort(photoId);
+                    if (targetUserId != null && !targetUserId.trim().isEmpty() && !targetUserId.equals(userId)) {
+                        String message = userName + " commented on your photo";
+                        notificationRepository.createNotification(
+                                targetUserId,
+                                Constants.NOTIFICATION_TYPE_NEW_COMMENT,
+                                userId,
+                                userName,
+                                photoId,
+                                message,
+                                new NotificationRepository.ActionCallback() {
+                                    @Override
+                                    public void onSuccess() {
+                                        callback.onSuccess(comment);
+                                    }
 
-                                            @Override
-                                            public void onError(Exception e) {
-                                                callback.onSuccess(comment);
-                                            }
-                                        }
-                                );
-                            } else {
-                                callback.onSuccess(comment);
-                            }
-                        })
-                        .addOnFailureListener(e -> callback.onSuccess(comment)))
+                                    @Override
+                                    public void onError(Exception e) {
+                                        callback.onSuccess(comment);
+                                    }
+                                }
+                        );
+                    } else {
+                        callback.onSuccess(comment);
+                    }
+                })
                 .addOnFailureListener(callback::onError);
     }
 

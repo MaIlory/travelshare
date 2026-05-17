@@ -1,7 +1,6 @@
 package com.example.travelshare.view.feed;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -23,13 +22,14 @@ import com.example.travelshare.utils.Constants;
 import com.example.travelshare.utils.FirebaseUtil;
 import com.example.travelshare.utils.TimeUtils;
 import com.example.travelshare.view.auth.LoginActivity;
+import com.example.travelshare.view.messages.MessagesActivity;
 import com.example.travelshare.view.profile.UserProfileActivity;
 import com.example.travelshare.viewmodel.PhotoViewModel;
-import com.google.android.material.chip.Chip;
 
 public class PhotoDetailActivity extends AppCompatActivity {
 
     private static final int MENU_DELETE_PHOTO = 1001;
+    private static final int MENU_SHARE_PHOTO = 1002;
     private ActivityPhotoDetailBinding binding;
     private PhotoViewModel viewModel;
     private CommentAdapter commentAdapter;
@@ -56,7 +56,6 @@ public class PhotoDetailActivity extends AppCompatActivity {
         setupObservers();
 
         viewModel.getPhotoById(photoId);
-        viewModel.loadLikeStatus(photoId);
         viewModel.loadComments(photoId);
     }
 
@@ -73,17 +72,6 @@ public class PhotoDetailActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        binding.buttonLike.setOnClickListener(v -> {
-            if (!FirebaseUtil.isUserAuthenticated()) {
-                Toast.makeText(this, R.string.sign_in_to_like, Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(this, LoginActivity.class));
-                return;
-            }
-            viewModel.toggleLike(photoId);
-        });
-
-        binding.buttonShare.setOnClickListener(v -> sharePhoto());
-        binding.cardLocation.setOnClickListener(v -> openLocationInMap());
         binding.cardAuthor.setOnClickListener(v -> openAuthorProfile());
 
         binding.buttonSendComment.setOnClickListener(v -> submitComment());
@@ -125,14 +113,6 @@ public class PhotoDetailActivity extends AppCompatActivity {
             }
         });
 
-        viewModel.getIsPhotoLiked().observe(this, isLiked -> {
-            if (isLiked != null && isLiked) {
-                binding.buttonLike.setText(R.string.unlike);
-            } else {
-                binding.buttonLike.setText(R.string.like);
-            }
-        });
-
         viewModel.getErrorMessage().observe(this, errorMessage -> {
             if (errorMessage != null && !errorMessage.isEmpty()) {
                 Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show();
@@ -159,47 +139,14 @@ public class PhotoDetailActivity extends AppCompatActivity {
 
         binding.textAuthorName.setText(photo.getAuthorName());
         binding.textTimestamp.setText(TimeUtils.getRelativeTimeString(photo.getCreatedAt()));
-        binding.textDescription.setText(photo.getDescription());
+        binding.textDescription.setText(photo.getDescription() == null ? "" : photo.getDescription());
 
         if (photo.getLocationName() != null && !photo.getLocationName().isEmpty()) {
-            binding.cardLocation.setVisibility(View.VISIBLE);
             binding.textLocationName.setText(photo.getLocationName());
-            if (photo.getLocationAddress() != null && !photo.getLocationAddress().isEmpty()) {
-                binding.textLocationAddress.setText(photo.getLocationAddress());
-                binding.textLocationAddress.setVisibility(View.VISIBLE);
-            } else {
-                binding.textLocationAddress.setVisibility(View.GONE);
-            }
+            binding.textLocationName.setVisibility(View.VISIBLE);
         } else {
-            binding.cardLocation.setVisibility(View.GONE);
+            binding.textLocationName.setVisibility(View.GONE);
         }
-
-        if (photo.getTags() != null && !photo.getTags().isEmpty()) {
-            binding.scrollTags.setVisibility(View.VISIBLE);
-            binding.chipGroupTags.removeAllViews();
-            for (String tag : photo.getTags()) {
-                Chip chip = new Chip(this);
-                chip.setText("#" + tag);
-                chip.setClickable(false);
-                chip.setCheckable(false);
-                binding.chipGroupTags.addView(chip);
-            }
-        } else {
-            binding.scrollTags.setVisibility(View.GONE);
-        }
-    }
-
-    private void sharePhoto() {
-        Photo photo = viewModel.getPhoto().getValue();
-        if (photo == null || photo.getImageUrl() == null || photo.getImageUrl().isEmpty()) {
-            Toast.makeText(this, R.string.error_share_unavailable, Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        Intent shareIntent = new Intent(Intent.ACTION_SEND);
-        shareIntent.setType("text/plain");
-        shareIntent.putExtra(Intent.EXTRA_TEXT, photo.getImageUrl());
-        startActivity(Intent.createChooser(shareIntent, getString(R.string.share_photo)));
     }
 
     private void submitComment() {
@@ -227,30 +174,6 @@ public class PhotoDetailActivity extends AppCompatActivity {
         binding.recyclerComments.setVisibility(hasComments ? View.VISIBLE : View.GONE);
     }
 
-    private void openLocationInMap() {
-        Photo photo = viewModel.getPhoto().getValue();
-        if (photo == null) {
-            return;
-        }
-
-        String geoUri;
-        if (photo.getLocation() != null) {
-            geoUri = "geo:" + photo.getLocation().getLatitude() + "," + photo.getLocation().getLongitude();
-        } else if (photo.getLocationName() != null && !photo.getLocationName().isEmpty()) {
-            geoUri = "geo:0,0?q=" + Uri.encode(photo.getLocationName());
-        } else {
-            Toast.makeText(this, R.string.error_location_unavailable, Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        Intent mapIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(geoUri));
-        if (mapIntent.resolveActivity(getPackageManager()) != null) {
-            startActivity(mapIntent);
-        } else {
-            Toast.makeText(this, R.string.error_location_unavailable, Toast.LENGTH_SHORT).show();
-        }
-    }
-
     private void openAuthorProfile() {
         Photo photo = viewModel.getPhoto().getValue();
         if (photo == null || photo.getAuthorId() == null || photo.getAuthorId().isEmpty()) {
@@ -264,15 +187,17 @@ public class PhotoDetailActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(Menu.NONE, MENU_SHARE_PHOTO, Menu.NONE, R.string.share_photo)
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+
         Photo photo = viewModel != null ? viewModel.getPhoto().getValue() : null;
         String currentUserId = FirebaseUtil.getCurrentUserId();
         boolean isOwner = photo != null && currentUserId != null && currentUserId.equals(photo.getAuthorId());
         if (isOwner) {
             menu.add(Menu.NONE, MENU_DELETE_PHOTO, Menu.NONE, R.string.delete_photo)
                     .setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
-            return true;
         }
-        return super.onCreateOptionsMenu(menu);
+        return true;
     }
 
     @Override
@@ -280,8 +205,27 @@ public class PhotoDetailActivity extends AppCompatActivity {
         if (item.getItemId() == MENU_DELETE_PHOTO) {
             viewModel.deletePhoto(photoId);
             return true;
+        } else if (item.getItemId() == MENU_SHARE_PHOTO) {
+            sharePhotoInConversation();
+            return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void sharePhotoInConversation() {
+        if (photoId == null || photoId.trim().isEmpty()) {
+            Toast.makeText(this, R.string.error_share_unavailable, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!FirebaseUtil.isUserAuthenticated()) {
+            Toast.makeText(this, R.string.sign_in_to_use_messaging, Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, LoginActivity.class));
+            return;
+        }
+
+        Intent intent = new Intent(this, MessagesActivity.class);
+        intent.putExtra(Constants.EXTRA_SHARED_PHOTO_ID, photoId);
+        startActivity(intent);
     }
 
     @Override

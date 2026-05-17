@@ -15,6 +15,7 @@ import com.example.travelshare.databinding.ActivityMainBinding;
 import com.example.travelshare.utils.Constants;
 import com.example.travelshare.utils.FirebaseUtil;
 import com.example.travelshare.view.auth.LoginActivity;
+import com.example.travelshare.view.messages.MessagesActivity;
 import com.example.travelshare.view.notifications.NotificationsActivity;
 import com.example.travelshare.view.photo.PostPhotoActivity;
 import com.google.firebase.auth.FirebaseUser;
@@ -45,6 +46,9 @@ public class MainActivity extends AppCompatActivity {
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayShowTitleEnabled(true);
         }
+        binding.toolbar.setNavigationOnClickListener(v ->
+                startActivity(new Intent(this, NotificationsActivity.class))
+        );
     }
     
     private void setupViewPager() {
@@ -131,8 +135,8 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.action_notifications) {
-            startActivity(new Intent(this, NotificationsActivity.class));
+        if (item.getItemId() == R.id.action_messages) {
+            startActivity(new Intent(this, MessagesActivity.class));
             return true;
         }
         return super.onOptionsItemSelected(item);

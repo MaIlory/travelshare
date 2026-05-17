@@ -316,6 +316,7 @@ public class PhotoViewModel extends ViewModel {
                 userName != null ? userName : "User",
                 currentUser.getPhotoUrl() != null ? currentUser.getPhotoUrl().toString() : null,
                 commentText,
+                photoLiveData.getValue() != null ? photoLiveData.getValue().getAuthorId() : null,
                 new PhotoRepository.CommentCallback() {
                     @Override
                     public void onSuccess(Comment comment) {

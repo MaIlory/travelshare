@@ -129,7 +129,7 @@
     <string name="empty_following_message">Explore photos and follow users to see their posts here</string>
     <string name="empty_error_title">Couldn\'t Load Photos</string>
     <string name="empty_error_message">Pull down to refresh or check your connection</string>
-    <string name="search_photos_hint">Search photos</string>
+    <string name="search_photos_hint">Search photos or accounts</string>
     <string name="search_page_title">Search</string>
     <string name="filter_all_types">All types</string>
     <string name="clear_filters">Clear filters</string>
@@ -152,6 +152,43 @@
     <string name="photo_not_found">Photo not found</string>
     <string name="user_profile">User Profile</string>
     <string name="notifications">Notifications</string>
+    <string name="messaging">Messaging</string>
+    <string name="direct_messages">Direct</string>
+    <string name="group_messages">Groups</string>
+    <string name="no_direct_messages">No followed users yet</string>
+    <string name="no_group_messages">No groups yet</string>
+    <string name="open_chat">Open chat</string>
+    <string name="type_message">Type a message</string>
+    <string name="send">Send</string>
+    <string name="error_load_messages">Failed to load messages</string>
+    <string name="error_send_message">Failed to send message</string>
+    <string name="sign_in_to_use_messaging">Sign in to use messaging</string>
+    <string name="chat">Chat</string>
+    <string name="new_message">New message</string>
+    <string name="messaging_actions_title">Messaging actions</string>
+    <string name="no_users_available">No users available</string>
+    <string name="no_accounts_found">No accounts found</string>
+    <string name="add_member">Add member</string>
+    <string name="invite_member_title">Invite a member</string>
+    <string name="search_users_hint">Search users</string>
+    <string name="no_invite_candidates">No users available to invite</string>
+    <string name="join_group">Join group</string>
+    <string name="group_default_name">Group</string>
+    <string name="group_invitation_message">Invitation to join %1$s</string>
+    <string name="invitation_sent_to">Invitation sent to %1$s</string>
+    <string name="error_send_invitation">Failed to send invitation</string>
+    <string name="error_invalid_group_invitation">Invalid group invitation</string>
+    <string name="error_group_not_available">Group is not available</string>
+    <string name="error_load_group">Failed to load group</string>
+    <string name="error_load_users">Failed to load users</string>
+    <string name="group_joined_success">You joined %1$s</string>
+    <string name="error_join_group">Failed to join group</string>
+    <string name="shared_post_message">Shared a post</string>
+    <string name="view_post">View post</string>
+    <string name="select_conversation_to_share">Select a conversation to share this post</string>
+    <string name="post_shared_success">Post shared</string>
+    <string name="error_share_post">Failed to share post</string>
+    <string name="create_group_unavailable">Group creation screen is not available</string>
     <string name="photos_count">%1$d photos</string>
     <string name="no_photos_yet">No photos yet</string>
     <string name="no_bio_yet">No bio yet</string>
@@ -225,6 +262,10 @@
     <string name="cd_user_avatar">User avatar</string>
     <string name="cd_like_button">Like button</string>
     <string name="cd_comment_button">Comment button</string>
+    <string name="cd_share_button">Share button</string>
+    <string name="cd_save_button">Save button</string>
+    <string name="cd_comment_like_button">Like comment</string>
+    <string name="cd_more_options">More options</string>
     <string name="cd_full_photo">Full photo</string>
     
     <!-- Tab strings -->
@@ -234,4 +275,7 @@
     <!-- Auth required messages -->
     <string name="sign_in_required">Sign In Required</string>
     <string name="sign_in_to_follow">Sign in to see posts from people you follow</string>
+
+    <string name="no_messages">No messages yet.</string>
+    <string name="create_group">Create Group</string>
 </resources>

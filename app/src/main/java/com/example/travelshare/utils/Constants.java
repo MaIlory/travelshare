@@ -11,6 +11,7 @@ public class Constants {
     public static final String COLLECTION_FOLLOWS = "follows";
     public static final String COLLECTION_NOTIFICATIONS = "notifications";
     public static final String COLLECTION_REPORTS = "reports";
+    public static final String COLLECTION_MESSAGES = "messages";
     
     // Location Types
     public static final String LOCATION_TYPE_NATURE = "nature";
@@ -35,6 +36,11 @@ public class Constants {
     public static final String EXTRA_PHOTO_ID = "photo_id";
     public static final String EXTRA_USER_ID = "user_id";
     public static final String EXTRA_GROUP_ID = "group_id";
+    public static final String EXTRA_CONVERSATION_ID = "conversation_id";
+    public static final String EXTRA_CHAT_TITLE = "chat_title";
+    public static final String EXTRA_CHAT_TYPE = "chat_type";
+    public static final String EXTRA_CHAT_PEER_ID = "chat_peer_id";
+    public static final String EXTRA_SHARED_PHOTO_ID = "shared_photo_id";
     
     // Shared Preferences
     public static final String PREFS_NAME = "TravelSharePrefs";

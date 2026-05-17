@@ -3,6 +3,7 @@ package com.example.travelshare.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -15,11 +16,14 @@ import com.example.travelshare.model.Comment;
 import com.example.travelshare.utils.TimeUtils;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentViewHolder> {
 
     private final List<Comment> comments = new ArrayList<>();
+    private final Set<String> likedCommentIds = new HashSet<>();
 
     public void setComments(List<Comment> newComments) {
         comments.clear();
@@ -46,12 +50,13 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
         return comments.size();
     }
 
-    static class CommentViewHolder extends RecyclerView.ViewHolder {
+    class CommentViewHolder extends RecyclerView.ViewHolder {
 
         private final ImageView imageAvatar;
         private final TextView textUserName;
         private final TextView textTime;
         private final TextView textComment;
+        private final ImageButton buttonCommentLike;
 
         CommentViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -59,6 +64,7 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
             textUserName = itemView.findViewById(R.id.textCommentUserName);
             textTime = itemView.findViewById(R.id.textCommentTime);
             textComment = itemView.findViewById(R.id.textCommentText);
+            buttonCommentLike = itemView.findViewById(R.id.buttonCommentLike);
         }
 
         void bind(Comment comment) {
@@ -72,6 +78,24 @@ public class CommentAdapter extends RecyclerView.Adapter<CommentAdapter.CommentV
                     .error(android.R.drawable.ic_menu_myplaces)
                     .circleCrop()
                     .into(imageAvatar);
+
+            String likeKey = comment.getCommentId() == null || comment.getCommentId().isEmpty()
+                    ? getAdapterPosition() + "_" + comment.getText()
+                    : comment.getCommentId();
+            boolean isLiked = likedCommentIds.contains(likeKey);
+            buttonCommentLike.setImageResource(isLiked ? R.drawable.ic_favorite_24 : R.drawable.ic_favorite_border_24);
+
+            buttonCommentLike.setOnClickListener(v -> {
+                if (likedCommentIds.contains(likeKey)) {
+                    likedCommentIds.remove(likeKey);
+                } else {
+                    likedCommentIds.add(likeKey);
+                }
+                int position = getBindingAdapterPosition();
+                if (position != RecyclerView.NO_POSITION) {
+                    notifyItemChanged(position);
+                }
+            });
         }
     }
 }

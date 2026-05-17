@@ -3,6 +3,8 @@ package com.example.travelshare.view.photo;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.location.Address;
+import android.location.Geocoder;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
@@ -47,6 +49,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class PostPhotoActivity extends AppCompatActivity {
     
@@ -428,8 +431,42 @@ public class PostPhotoActivity extends AppCompatActivity {
                 .addOnSuccessListener(location -> {
                     if (location != null) {
                         selectedLocation = new GeoPoint(location.getLatitude(), location.getLongitude());
-                        String coords = String.format("%.4f, %.4f", location.getLatitude(), location.getLongitude());
-                        editLocationName.setText(coords);
+                        if (Geocoder.isPresent()) {
+                            try {
+                                Geocoder geocoder = new Geocoder(this, Locale.getDefault());
+                                List<Address> addresses = geocoder.getFromLocation(
+                                        location.getLatitude(),
+                                        location.getLongitude(),
+                                        1
+                                );
+
+                                if (addresses != null && !addresses.isEmpty()) {
+                                    Address address = addresses.get(0);
+                                    String city = address.getLocality();
+                                    if (city == null || city.trim().isEmpty()) {
+                                        city = address.getSubAdminArea();
+                                    }
+                                    if (city == null || city.trim().isEmpty()) {
+                                        city = address.getAdminArea();
+                                    }
+
+                                    if (city != null && !city.trim().isEmpty()) {
+                                        editLocationName.setText(city);
+                                    } else {
+                                        Toast.makeText(this, getString(R.string.location_not_available), Toast.LENGTH_SHORT).show();
+                                    }
+
+                                    String fullAddress = address.getAddressLine(0);
+                                    if (fullAddress != null && !fullAddress.trim().isEmpty()) {
+                                        editLocationAddress.setText(fullAddress);
+                                    }
+                                    return;
+                                }
+                            } catch (IOException ignored) {
+                                // fall through to generic error toast below
+                            }
+                        }
+                        Toast.makeText(this, getString(R.string.location_not_available), Toast.LENGTH_SHORT).show();
                     } else {
                         Toast.makeText(this, getString(R.string.location_not_available), Toast.LENGTH_SHORT).show();
                     }

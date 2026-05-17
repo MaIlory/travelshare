@@ -87,6 +87,24 @@
             android:exported="false"
             android:theme="@style/Theme.TravelShare" />
 
+        <!-- Messaging Activity -->
+        <activity
+            android:name=".view.messages.MessagesActivity"
+            android:exported="false"
+            android:theme="@style/Theme.TravelShare" />
+
+        <!-- Chat Activity -->
+        <activity
+            android:name=".view.messages.ChatActivity"
+            android:exported="false"
+            android:theme="@style/Theme.TravelShare" />
+
+        <!-- Create Group Activity -->
+        <activity
+            android:name=".view.groups.CreateGroupActivity"
+            android:exported="false"
+            android:theme="@style/Theme.TravelShare" />
+
         <!-- Settings Activity -->
         <activity
             android:name=".view.settings.SettingsActivity"

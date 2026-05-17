@@ -3,8 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/action_notifications"
-        android:icon="@android:drawable/ic_dialog_email"
-        android:title="@string/notifications"
+        android:id="@+id/action_messages"
+        android:icon="@drawable/ic_send_outline_24"
+        android:title="@string/messaging"
         app:showAsAction="always" />
 </menu>

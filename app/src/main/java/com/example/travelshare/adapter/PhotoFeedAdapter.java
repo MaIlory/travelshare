@@ -6,6 +6,11 @@ import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.text.style.StyleSpan;
+import android.graphics.Typeface;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
@@ -68,8 +73,9 @@ public class PhotoFeedAdapter extends RecyclerView.Adapter<PhotoFeedAdapter.Phot
         private final ImageView iconLocation;
         private final TextView textLocation;
         private final ImageButton buttonLike;
-        private final TextView textLikesCount;
         private final ImageButton buttonComments;
+        private final ImageButton buttonMoreOptions;
+        private final TextView textLikesCount;
         private final TextView textCommentsCount;
         
         public PhotoViewHolder(@NonNull View itemView) {
@@ -82,14 +88,19 @@ public class PhotoFeedAdapter extends RecyclerView.Adapter<PhotoFeedAdapter.Phot
             iconLocation = itemView.findViewById(R.id.iconLocation);
             textLocation = itemView.findViewById(R.id.textLocation);
             buttonLike = itemView.findViewById(R.id.buttonLike);
-            textLikesCount = itemView.findViewById(R.id.textLikesCount);
             buttonComments = itemView.findViewById(R.id.buttonComments);
+            buttonMoreOptions = itemView.findViewById(R.id.buttonMoreOptions);
+            textLikesCount = itemView.findViewById(R.id.textLikesCount);
             textCommentsCount = itemView.findViewById(R.id.textCommentsCount);
         }
         
         public void bind(Photo photo, int position) {
             // Author name
-            textAuthorName.setText(photo.getAuthorName());
+            String authorName = photo.getAuthorName();
+            if (authorName == null || authorName.trim().isEmpty()) {
+                authorName = "Traveler";
+            }
+            textAuthorName.setText(authorName);
             
             // Timestamp
             textTimestamp.setText(TimeUtils.getRelativeTimeString(photo.getCreatedAt()));
@@ -100,14 +111,23 @@ public class PhotoFeedAdapter extends RecyclerView.Adapter<PhotoFeedAdapter.Phot
                     : photo.getImageUrl();
             Glide.with(itemView.getContext())
                     .load(previewUrl)
-                    .placeholder(R.drawable.ic_back)
-                    .error(R.drawable.ic_back)
+                    .placeholder(android.R.drawable.ic_menu_gallery)
+                    .error(android.R.drawable.ic_menu_gallery)
                     .centerCrop()
                     .into(imagePhotoThumbnail);
             
-            // Description
-            if (photo.getDescription() != null && !photo.getDescription().isEmpty()) {
-                textDescription.setText(photo.getDescription());
+            // Caption (author + description)
+            if (!TextUtils.isEmpty(photo.getDescription())) {
+                String caption = photo.getDescription().trim();
+                String fullCaption = authorName + " " + caption;
+                SpannableString styledCaption = new SpannableString(fullCaption);
+                styledCaption.setSpan(
+                        new StyleSpan(Typeface.BOLD),
+                        0,
+                        authorName.length(),
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                );
+                textDescription.setText(styledCaption);
                 textDescription.setVisibility(View.VISIBLE);
             } else {
                 textDescription.setVisibility(View.GONE);
@@ -124,19 +144,14 @@ public class PhotoFeedAdapter extends RecyclerView.Adapter<PhotoFeedAdapter.Phot
             }
             
             // Likes count
-            if (photo.getLikesCount() > 0) {
-                textLikesCount.setText(String.valueOf(photo.getLikesCount()));
-                textLikesCount.setVisibility(View.VISIBLE);
-            } else {
-                textLikesCount.setText("0");
-            }
+            textLikesCount.setText(itemView.getContext().getString(R.string.likes_count, photo.getLikesCount()));
             
             // Comments count
             if (photo.getCommentsCount() > 0) {
-                textCommentsCount.setText(String.valueOf(photo.getCommentsCount()));
+                textCommentsCount.setText(itemView.getContext().getString(R.string.comments_count, photo.getCommentsCount()));
                 textCommentsCount.setVisibility(View.VISIBLE);
             } else {
-                textCommentsCount.setText("0");
+                textCommentsCount.setVisibility(View.GONE);
             }
             
             // Click listeners
@@ -159,6 +174,12 @@ public class PhotoFeedAdapter extends RecyclerView.Adapter<PhotoFeedAdapter.Phot
             });
 
             textCommentsCount.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onPhotoClick(photo, position);
+                }
+            });
+
+            buttonMoreOptions.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onPhotoClick(photo, position);
                 }
@@ -209,7 +230,10 @@ public class PhotoFeedAdapter extends RecyclerView.Adapter<PhotoFeedAdapter.Phot
             Photo newPhoto = newList.get(newItemPosition);
             
             return oldPhoto.getLikesCount() == newPhoto.getLikesCount() &&
-                   oldPhoto.getCommentsCount() == newPhoto.getCommentsCount();
+                   oldPhoto.getCommentsCount() == newPhoto.getCommentsCount() &&
+                   java.util.Objects.equals(oldPhoto.getDescription(), newPhoto.getDescription()) &&
+                   java.util.Objects.equals(oldPhoto.getLocationName(), newPhoto.getLocationName()) &&
+                   java.util.Objects.equals(oldPhoto.getAuthorName(), newPhoto.getAuthorName());
         }
     }
 }

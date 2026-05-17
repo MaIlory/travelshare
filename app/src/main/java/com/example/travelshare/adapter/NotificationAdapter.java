@@ -81,6 +81,8 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
                 iconRes = android.R.drawable.ic_menu_edit;
             } else if (Constants.NOTIFICATION_TYPE_NEW_FOLLOWER.equals(notification.getType())) {
                 iconRes = android.R.drawable.ic_menu_myplaces;
+            } else if (Constants.NOTIFICATION_TYPE_NEW_PHOTO.equals(notification.getType())) {
+                iconRes = android.R.drawable.ic_menu_camera;
             }
             imageType.setImageResource(iconRes);
 

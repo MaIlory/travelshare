@@ -5,11 +5,13 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
     tools:context=".MainActivity">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="?attr/colorSurface"
         android:orientation="vertical">
 
         <!-- Top app bar -->
@@ -17,11 +19,15 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            android:elevation="4dp"
+            android:background="?attr/colorSurface"
+            android:elevation="0dp"
+            app:navigationContentDescription="@string/notifications"
+            app:navigationIcon="@drawable/ic_mail_outline_24"
+            app:popupTheme="@style/ThemeOverlay.Material3.Light"
             app:title="@string/app_name"
             app:titleCentered="true"
-            app:titleTextColor="?attr/colorOnPrimary">
+            app:titleTextAppearance="@style/TextAppearance.TravelShare.ToolbarTitle"
+            app:titleTextColor="?attr/colorOnSurface">
         </com.google.android.material.appbar.MaterialToolbar>
 
         <!-- ViewPager2 for feed fragments -->
@@ -29,15 +35,18 @@
             android:id="@+id/viewPager"
             android:layout_width="match_parent"
             android:layout_height="0dp"
+            android:background="?attr/colorSurface"
             android:layout_weight="1" />
 
-        <!-- Bottom Navigation -->
+        <!-- Bottom Navigation (thinner) -->
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottomNavigation"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
             android:background="?attr/colorSurface"
-            android:elevation="8dp"
+            android:elevation="0dp"
             app:itemIconSize="20dp"
             app:itemRippleColor="@android:color/transparent"
             app:itemTextColor="@android:color/transparent"

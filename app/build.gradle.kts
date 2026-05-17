@@ -87,6 +87,9 @@ dependencies {
     // Image Loading - Glide
     implementation("com.github.bumptech.glide:glide:4.16.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
+
+    // ML Kit - Image labeling (AI tag suggestions)
+    implementation("com.google.mlkit:image-labeling:17.0.9")
     
     // RecyclerView
     implementation("androidx.recyclerview:recyclerview:1.3.2")
